@@ -12,7 +12,7 @@ SendSMSFunction:
       - !Ref TwilioClientLayer
     Code:
       S3Bucket: !Ref LambdaCodeBucket
-      S3Key: !Sub 'functions/${CodeVersion}/send_sms.zip'
+      S3Key: 'functions/send_sms.zip'
     Environment:
       Variables:
         TWILIO_ACCOUNT_SID: !Ref TwilioAccountSid

@@ -10,7 +10,7 @@ SMSProcessorFunction:
     Role: !Ref SMSProcessorRoleArn
     Code:
       S3Bucket: !Ref LambdaCodeBucket
-      S3Key: !Sub 'functions/${CodeVersion}/sms_processor.zip'
+      S3Key: 'functions/sms_processor.zip'
     LoggingConfig:
       LogFormat: Text
       LogGroup: '/aws/lambda/smsProcessor'

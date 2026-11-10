@@ -12,4 +12,4 @@
         - arm64
       Content:
         S3Bucket: !Ref LambdaCodeBucket
-        S3Key: !Sub 'layers/${CodeVersion}/twilio.zip'
+        S3Key: 'layers/twilio.zip'

@@ -10,7 +10,7 @@ EmailProcessorFunction:
     Role: !Ref EmailProcessorRoleArn
     Code:
       S3Bucket: !Ref LambdaCodeBucket
-      S3Key: !Sub 'functions/${CodeVersion}/email_processor.zip'
+      S3Key: functions/email_processor.zip
     LoggingConfig:
       LogFormat: Text
       LogGroup: '/aws/lambda/emailProcessor'

@@ -3,7 +3,7 @@
 ## Overview
 This AWS Serverless application is intended to take temperature data from a temperature sensor and send/recieve basic alerts and commands for exceeding temperature thresholds, etc. via SMS or email.
 
-I built this while evaluating AWS Serverless for its potential as a platform for rapid application development and heavyweight prototyping.  The original version came together in the AWS console in about 10 hours, and is something that I still use to monitor temperatures in my chest freezer at home.
+I built this while experimenting with AWS Serverless as a potential platform for rapid application development and heavyweight prototyping.  The RAD aspect of this project is largely irrelevant now given the state of AI coding tools, but it was an interesting architecture exercise and is something that I still use to monitor temperatures in my chest freezer at home.
 
 ## Architecture
 ![Architecture diagram](architecture.png)
@@ -27,12 +27,12 @@ User information is very limited at this time: simply an email address or teleph
 TODO
 
 #### Why is this using CloudFormation templates instead of AWS SAM, AWS CDK, Terraform, or pretty much anything else?
-CloudFormation templates are the only thing that supports the stream event filtering that implements the input command processing.  I have no idea why no other IaC implementations seem to include any representation of this (AWS SAM in particular), since I find it incredibly useful for serverless applications.  When (or if ever) something else implements the stream filters, I'll start using that.
+CloudFormation templates are the only thing that supports the stream event filtering that implements the input command processing.  I have no idea why no other IaC implementations seem to include any representation of this (AWS SAM in particular), since I find it incredibly useful for serverless applications.  When (or if ever) something else implements the stream filters, I'll migrate to that.
 
 ## Usage
 
 ### Commands
-There is currently only one user command: requesting the current temperature.  When the `currentTemp` command is received, the associated Lambda function retrieves the most recent temperature record reported, formats a message, and pushes it to the `outbox` table for delivery.
+The system supports command input via both email and SMS message.  There is currently only one user command: requesting the current temperature.  When the `currentTemp` command is received, the associated Lambda function retrieves the most recent temperature record reported, formats a message, and pushes it to the `outbox` table for delivery.
 
 #### Email
 Send a message to the email address configured for the monitor with a subject of `currenttemp`, `current`, or `temp`.  The monitor will reply to the sending email address with the most recent temperature reading.

@@ -10,7 +10,7 @@ TempMonitorFunction:
     Role: !Ref TempMonitorRoleArn
     Code:
       S3Bucket: !Ref LambdaCodeBucket
-      S3Key: !Sub 'functions/${CodeVersion}/temp_monitor.zip'
+      S3Key: 'functions/temp_monitor.zip'
     Environment:
       Variables:
         ALERT_TEMP: !Ref AlertTempF

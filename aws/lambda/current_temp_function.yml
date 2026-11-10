@@ -10,7 +10,7 @@ CurrentTempFunction:
     Role: !Ref CurrentTempRoleArn
     Code:
       S3Bucket: !Ref LambdaCodeBucket
-      S3Key: !Sub 'functions/${CodeVersion}/current_temp.zip'
+      S3Key: functions/current_temp.zip
     Environment:
       Variables:
         DEVICE_ID: !Ref DeviceId

@@ -7,15 +7,6 @@ Parameters:
   LambdaCodeBucket:
     Type: String
     Description: S3 bucket holding the Lambda deployment packages and the Twilio layer zip.
-  CodeVersion:
-    Type: String
-    Description: >
-      Version label embedded in every Lambda/layer S3 key
-      (functions/<CodeVersion>/x.zip, layers/<CodeVersion>/twilio.zip).
-      CloudFormation only redeploys function code or publishes a new layer
-      version when these keys change, so deploy.sh sets this to a hash of
-      the sources. Re-uploading to an unchanged key would silently deploy
-      nothing.
   DeviceId:
     Type: String
     Default: '1d003c000947363339343638'
@@ -82,7 +73,7 @@ Resources:
         - arm64
       Content:
         S3Bucket: !Ref LambdaCodeBucket
-        S3Key: !Sub 'layers/${CodeVersion}/twilio.zip'
+        S3Key: 'layers/twilio.zip'
 
   # Handles request for current temperature Triggered by the inbox stream 
   # (filtered to "current temp" style messages). 

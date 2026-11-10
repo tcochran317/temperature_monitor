@@ -15,4 +15,4 @@ Resources:
       MemorySize: 128
       PackageType: Zip
       Role: !GetAtt HeartbeatMonitorRole.Arn
-      Runtime: 'ruby3.3'
+      Runtime: 'ruby3.4'

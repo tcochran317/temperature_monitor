@@ -15,10 +15,6 @@ Parameters:
   LambdaCodeBucket:
     Type: String
     Description: S3 bucket holding the Lambda deployment packages and the Twilio layer zip.
-  CodeVersion:
-    Type: String
-    Default: latest
-    Description: Version label in the Lambda/layer S3 keys; deploy.sh sets this to a hash of the sources. See nested/lambda.yml.
   DeviceId:
     Type: String
     Description: Identifier of the device providing temperature data.
@@ -88,7 +84,6 @@ Resources:
       TemplateURL: ./lambda/lambda.yml
       Parameters:
         LambdaCodeBucket: !Ref LambdaCodeBucket
-        CodeVersion: !Ref CodeVersion
         DeviceId: !Ref DeviceId
         TwilioAccountSid: !Ref TwilioAccountSid
         TwilioAuthToken: !Ref TwilioAuthToken

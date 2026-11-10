@@ -10,7 +10,7 @@ SendEmailFunction:
     Role: !Ref SendEmailRoleArn
     Code:
       S3Bucket: !Ref LambdaCodeBucket
-      S3Key: !Sub 'functions/${CodeVersion}/send_email.zip'
+      S3Key: 'functions/send_email.zip'
     Environment:
       Variables:
         MONITOR_EMAIL_ADDRESS: !Ref MonitorEmailAddress

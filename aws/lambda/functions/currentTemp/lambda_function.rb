@@ -5,7 +5,7 @@ def lambda_handler(event:, context:)
     dynamodb = Aws::DynamoDB::Client.new
 
     response = dynamodb.query({
-        table_name: 'temp_humidity',
+        table_name: 'temp_data',
         key_condition_expression: 'device_id = :device_id',
         limit: 1,
         scan_index_forward: false,

@@ -51,3 +51,7 @@ Resources:
       Principal: ses.amazonaws.com
       SourceAccount: !Ref 'AWS::AccountId'
       SourceArn: !Sub 'arn:aws:ses:${AWS::Region}:${AWS::AccountId}:receipt-rule-set/${IncomingEmailRuleSet}:receipt-rule/commands'
+
+Outputs:
+  IncomingEmailRuleSetName:
+    Value: !Ref IncomingEmailRuleSet

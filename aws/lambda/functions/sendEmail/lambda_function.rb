@@ -16,7 +16,7 @@ def lambda_handler(event:, context:)
         keys = record['dynamodb']['Keys']
 
 
-        dynamodb.update_item({table_name: 'message_sent',
+        dynamodb.update_item({table_name: 'outbox',
             key: {
                 message_id: keys['message_id']['S'],
                 created_at: keys['created_at']['S']

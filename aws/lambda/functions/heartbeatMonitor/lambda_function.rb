@@ -5,7 +5,7 @@ def lambda_handler(event:, context:)
     dynamodb = Aws::DynamoDB::Client.new
 
     temp_data = dynamodb.query({
-        table_name: 'temp_data', 
+        table_name: 'temp_data',
         key_condition_expression: 'device_id = :device_id',
         limit: 1,
         scan_index_forward: false,
@@ -13,7 +13,7 @@ def lambda_handler(event:, context:)
             ':device_id' => ENV['DEVICE_ID']
         }
     })
- 
+
     published_at = Time.parse(temp_data.items.first['published_at'])
     if published_at < (Time.now - 3600)
         puts "Last temp data received at #{published_at.strftime('%Y-%m-%d %H:%M:%S')}"
@@ -29,7 +29,7 @@ def lambda_handler(event:, context:)
         alert_users.items.each do |user|
             if user['active'] == 'Y'
                 puts user['user_id']
-                dynamodb.put_item({table_name: 'message_sent', item: {
+                dynamodb.put_item({table_name: 'outbox', item: {
                     message_id: SecureRandom.uuid,
                     user_id: user['user_id'],
                     message_body: "No temp data received since #{published_at.strftime('%Y-%m-%d, %H:%M:%S')}",
@@ -39,6 +39,6 @@ def lambda_handler(event:, context:)
             end
         end
     end
-    
+
     { statusCode: 200 }
 end

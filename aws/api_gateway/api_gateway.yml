@@ -61,5 +61,4 @@ Outputs:
     Value: !Sub 'https://${TemperatureApi}.execute-api.${AWS::Region}.amazonaws.com/live/temp_humidity'
   SMSApiEndpoint:
     Value: !Sub 'https://${SMSApi}.execute-api.${AWS::Region}.amazonaws.com/live/twilio'
-  IncomingEmailRuleSetName:
-    Value: !Ref IncomingEmailRuleSet
+

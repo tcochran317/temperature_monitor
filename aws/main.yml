@@ -37,9 +37,9 @@ Parameters:
     Type: String
     Default: 'rate(15 minutes)'
     Description: Cadence for tempMonitor and heartbeatMonitor's schedules - matches the live EventBridge Rule both actually run on. See FIXES.md.
-  NotificationsSubscriptionEmail:
+  MonitorEmailAddress:
     Type: String
-    Description: Email subscribed to the freezer_monitor SNS topic.
+    Description: Sender email address for all monitor notifications.
   IncomingEmailRecipient:
     Type: String
     Description: Recipient address SES routes to emailProcessor. Requires a verified SES identity for the domain (not managed by this template).
@@ -51,13 +51,6 @@ Resources:
     Properties:
       TemplateURL: './dynamodb/dynamodb.yml'
 
-  SNSStack:
-    Type: AWS::CloudFormation::Stack
-    Properties:
-      TemplateURL: ./sns/sns.yml
-      Parameters:
-        NotificationsSubscriptionEmail: !Ref NotificationsSubscriptionEmail
-
   IAMStack:
     Type: AWS::CloudFormation::Stack
     DependsOn:
@@ -66,7 +59,7 @@ Resources:
     Properties:
       TemplateURL: ./iam/iam.yml
       Parameters:
-        TempHumidityTableArn: !GetAtt DynamoDBStack.Outputs.TempHumidityTableArn
+        TempDataTableArn: !GetAtt DynamoDBStack.Outputs.TempDataTableArn
         UsersTableArn: !GetAtt DynamoDBStack.Outputs.UsersTableArn
         InboxTableArn: !GetAtt DynamoDBStack.Outputs.InboxTableArn
         InboxTableStreamArn: !GetAtt DynamoDBStack.Outputs.InboxTableStreamArn
@@ -89,6 +82,7 @@ Resources:
         TwilioAuthToken: !Ref TwilioAuthToken
         TwilioPhoneNumber: !Ref TwilioPhoneNumber
         AlertTempF: !Ref AlertTempF
+        MonitorEmailAddress: !Ref MonitorEmailAddress
         MonitorScheduleExpression: !Ref MonitorScheduleExpression
         CurrentTempRoleArn: !GetAtt IAMStack.Outputs.CurrentTempRoleArn
         EmailProcessorRoleArn: !GetAtt IAMStack.Outputs.EmailProcessorRoleArn

@@ -41,10 +41,11 @@ Resources:
   # Used as the Credentials role on both APIs' direct-to-DynamoDB
   # integrations. Scoped to exactly PutItem on the two
   # tables those integrations write to.
-  Fn::Transform:
-    Name: AWS::Include
-    Parameters:
-      Location: ./api_gateway_role.yml
+  ApiGatewayRole:
+    Fn::Transform:
+      Name: AWS::Include
+      Parameters:
+        Location: ./api_gateway_role.yml
 
   # Used as the account-level "CloudWatch Logs
   # role ARN" API Gateway setting (see AWS::ApiGateway::Account in
@@ -52,10 +53,11 @@ Resources:
   # above. NOTE: this is an account-level singleton setting; if your
   # account already has one configured, review before deploying this
   # stack a second time in the same account/region.
-  Fn::Transform:
-    Name: AWS::Include
-    Parameters:
-      Location: ./api_gateway_logging_role.yml
+  ApiGatewayLoggingRole:
+    Fn::Transform:
+      Name: AWS::Include
+      Parameters:
+        Location: ./api_gateway_logging_role.yml
 
   # ===========================================================================
   # Lambda execution roles
@@ -65,63 +67,72 @@ Resources:
   # read actions for the function to actually receive stream records (ListStreams has no
   # resource-level permissions support, hence the separate Resource: '*'
   # statement).
-  Fn::Transform:
-    Name: AWS::Include
-    Parameters:
-      Location: ./current_temp_role.yml
+  CurrentTempRole:
+    Fn::Transform:
+      Name: AWS::Include
+      Parameters:
+        Location: ./current_temp_role.yml
 
   # Execution role for the emailProcessor Lambda
-  Fn::Transform:
-    Name: AWS::Include
-    Parameters:
-      Location: ./email_processor_role.yml
+  EmailProcessorRole:
+    Fn::Transform:
+      Name: AWS::Include
+      Parameters:
+        Location: ./email_processor_role.yml
 
   # Execution role for the smsProcessor Lambda
-  Fn::Transform:
-    Name: AWS::Include
-    Parameters:
-      Location: ./sms_processor_role.yml
+  SMSProcessorRole:
+    Fn::Transform:
+      Name: AWS::Include
+      Parameters:
+        Location: ./sms_processor_role.yml
 
 
   # Execution role for the sendEmail Lambda
-  Fn::Transform:
-    Name: AWS::Include
-    Parameters:
-      Location: ./send_email_role.yml
+  SendEmailRole:
+    Fn::Transform:
+      Name: AWS::Include
+      Parameters:
+        Location: ./send_email_role.yml
 
   # Execution role for the sendSms Lambda
-  Fn::Transform:
-    Name: AWS::Include
-    Parameters:
-      Location: ./send_sms_role.yml
+  SendSMSRole:
+    Fn::Transform:
+      Name: AWS::Include
+      Parameters:
+        Location: ./send_sms_role.yml
 
   # Execution role for the tempMonitor Lambda
-  Fn::Transform:
-    Name: AWS::Include
-    Parameters:
-      Location: ./temp_monitor_role.yml
+  TempMonitorRole:
+    Fn::Transform:
+      Name: AWS::Include
+      Parameters:
+        Location: ./temp_monitor_role.yml
 
   # Execution role for the heartbeatMonitor Lambda
-  Fn::Transform:
-    Name: AWS::Include
-    Parameters:
-      Location: ./heartbeat_monitor_role.yml
+  HeartbeatMonitorRole:
+    Fn::Transform:
+      Name: AWS::Include
+      Parameters:
+        Location: ./heartbeat_monitor_role.yml
 
   # ===========================================================================
   # EventBridge Scheduler roles
   # ===========================================================================
 
   # Allows the scheduler to execute the tempMonitor function
-  Fn::Transform:
-    Name: AWS::Include
-    Parameters:
-      Location: ./temp_monitor_scheduler_role.yml
+  HeartbeatMonitorSchedulerRole:
+    Fn::Transform:
+      Name: AWS::Include
+      Parameters:
+        Location: ./temp_monitor_scheduler_role.yml
 
   # Allows the scheduler to execute the heartbeatMonitor function
-  Fn::Transform:
-    Name: AWS::Include
-    Parameters:
-      Location: ./heartbeat_monitor_scheduler_role.yml
+  TempMonitorSchedulerRole:
+    Fn::Transform:
+      Name: AWS::Include
+      Parameters:
+        Location: ./heartbeat_monitor_scheduler_role.yml
 
 Outputs:
   ApiGatewayRoleArn:

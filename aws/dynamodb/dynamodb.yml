@@ -5,28 +5,32 @@ Description: >
 Resources:
 
   # Temperature data table
-  Fn::Transform:
-    Name: AWS::Include
-    Parameters:
-      Location: ./temp_data.yml
+  TempDataTable:
+    Fn::Transform:
+      Name: AWS::Include
+      Parameters:
+        Location: ./temp_data.yml
 
   # User table
-  Fn::Transform:
-    Name: AWS::Include
-    Parameters:
-      Location: ./users.yml
+  UsersTable:
+    Fn::Transform:
+      Name: AWS::Include
+      Parameters:
+        Location: ./users.yml
 
   # Message inbox table
-  Fn::Transform:
-    Name: AWS::Include
-    Parameters:
-      Location: ./inbox.yml
+  InboxTable:
+    Fn::Transform:
+      Name: AWS::Include
+      Parameters:
+        Location: ./inbox.yml
 
   # Message outbox table
-  Fn::Transform:
-    Name: AWS::Include
-    Parameters:
-      Location: ./outbox.yml
+  OutboxTable:
+    Fn::Transform:
+      Name: AWS::Include
+      Parameters:
+        Location: ./outbox.yml
 
 Outputs:
   TempDataTableName:

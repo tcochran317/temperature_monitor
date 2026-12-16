@@ -1,18 +1,17 @@
-OutboxTable:
-  Type: AWS::DynamoDB::Table
-  Properties:
-    TableName: outbox
-    AttributeDefinitions:
-      - AttributeName: message_id
-        AttributeType: S
-      - AttributeName: created_at
-        AttributeType: S
-    KeySchema:
-      - AttributeName: message_id
-        KeyType: HASH
-      - AttributeName: created_at
-        KeyType: RANGE
-    BillingMode: PAY_PER_REQUEST
-    StreamSpecification:
-      StreamViewType: NEW_AND_OLD_IMAGES
-    DeletionProtectionEnabled: false
+Type: AWS::DynamoDB::Table
+Properties:
+  TableName: outbox
+  AttributeDefinitions:
+    - AttributeName: message_id
+      AttributeType: S
+    - AttributeName: created_at
+      AttributeType: S
+  KeySchema:
+    - AttributeName: message_id
+      KeyType: HASH
+    - AttributeName: created_at
+      KeyType: RANGE
+  BillingMode: PAY_PER_REQUEST
+  StreamSpecification:
+    StreamViewType: NEW_AND_OLD_IMAGES
+  DeletionProtectionEnabled: false
